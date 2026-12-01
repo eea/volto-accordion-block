@@ -37,6 +37,16 @@ const Edit = (props) => {
   } = props;
 
   const intl = useIntl();
+  // Read the schema from the block configuration, so that a customized
+  // blockSchema applies to the sidebar as well as to the @blocks-schema
+  // endpoint.
+  const blockSchema =
+    config.blocks.blocksConfig?.[data['@type']]?.blockSchema ??
+    AccordionBlockSchema;
+  const getBlockSchema = () =>
+    typeof blockSchema === 'function'
+      ? blockSchema({ ...props, intl })
+      : blockSchema;
   const properties = isEmpty(data?.data?.blocks)
     ? emptyAccordion(3)
     : data.data;
@@ -125,7 +135,7 @@ const Edit = (props) => {
    * @returns {Object} defaultValues
    */
   const setInitialData = () => {
-    const accordionSchema = applySchemaEnhancer(AccordionBlockSchema({ intl }));
+    const accordionSchema = applySchemaEnhancer(getBlockSchema());
     const defaultValues = Object.keys(accordionSchema.properties).reduce(
       (accumulator, currentVal) => {
         return accordionSchema.properties[currentVal].default
@@ -242,7 +252,7 @@ const Edit = (props) => {
     ? pickBy(blocksConfig, (value, key) => allowedBlocks.includes(key))
     : blocksConfig;
 
-  const schema = AccordionBlockSchema({ intl });
+  const schema = getBlockSchema();
 
   return (
     <>
@@ -392,6 +402,9 @@ const Edit = (props) => {
               // not the nested blocksConfig one
               blocksConfig={config.blocks.blocksConfig}
               onChangeBlock={onChangeBlock}
+              navRoot={props.navRoot}
+              contentType={props.contentType}
+              errors={props.blocksErrors}
             />
           )}
         </SidebarPortal>

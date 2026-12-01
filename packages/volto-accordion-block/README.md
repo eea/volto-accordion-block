@@ -9,6 +9,7 @@
 ## Features
 
 - [Accordion Component Storybook](https://eea.github.io/eea-storybook/?path=/story/components-accordion--default).
+- Block documentation and schema for the `@blocks-schema` endpoint of the Volto server, for agents and reference docs. The endpoint requires `Volto 19.6` or later; older versions ignore the block's `docs.block.md` file.
 
 ![Volto Block Accordion](https://raw.githubusercontent.com/eea/volto-accordion-block/master/docs/volto-accordion-block.gif "Volto Block Accordion")
 

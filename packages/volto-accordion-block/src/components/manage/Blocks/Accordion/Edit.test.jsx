@@ -77,9 +77,14 @@ vi.mock('@plone/volto/components/manage/Form/BlocksToolbar', () => ({
   },
 }));
 
+const mockBlockDataForm = vi.fn();
+
 vi.mock('@plone/volto/components/manage/Form/BlockDataForm', () => ({
   __esModule: true,
-  default: () => <div>BlockDataForm</div>,
+  default: (props) => {
+    mockBlockDataForm(props);
+    return <div>BlockDataForm</div>;
+  },
 }));
 
 vi.mock('@plone/volto/components/manage/Sidebar/SidebarPortal', () => ({
@@ -275,6 +280,70 @@ describe('Edit Component', () => {
       </Provider>,
     );
     expect(screen.getByText('BlockDataForm')).toBeInTheDocument();
+  });
+
+  it('passes the block data form the props core passes', () => {
+    const onChangeBlock = vi.fn();
+    const navRoot = { '@id': '/site' };
+    const blocksErrors = { block1: { title: ['Required'] } };
+    render(
+      <Provider store={store}>
+        <MemoryRouter>
+          <Edit
+            data={mockData}
+            selected={true}
+            onChangeBlock={onChangeBlock}
+            navRoot={navRoot}
+            contentType="Document"
+            blocksErrors={blocksErrors}
+          />
+        </MemoryRouter>
+      </Provider>,
+    );
+
+    expect(mockBlockDataForm).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        onChangeBlock,
+        navRoot,
+        contentType: 'Document',
+        errors: blocksErrors,
+      }),
+    );
+  });
+
+  it('reads the sidebar schema from the block configuration', () => {
+    const accordionConfig = config.blocks.blocksConfig.accordion;
+    const customSchema = vi.fn(() => ({
+      title: 'Custom accordion',
+      fieldsets: [{ id: 'default', title: 'Default', fields: ['data'] }],
+      properties: { data: { title: 'Custom panels', type: 'panels' } },
+      required: [],
+    }));
+    config.blocks.blocksConfig.accordion = {
+      ...accordionConfig,
+      blockSchema: customSchema,
+    };
+    try {
+      render(
+        <Provider store={store}>
+          <MemoryRouter>
+            <Edit data={mockData} selected={true} onChangeBlock={vi.fn()} />
+          </MemoryRouter>
+        </Provider>,
+      );
+    } finally {
+      config.blocks.blocksConfig.accordion = accordionConfig;
+    }
+
+    expect(customSchema).toHaveBeenCalledWith(
+      expect.objectContaining({ data: mockData, intl: expect.anything() }),
+    );
+    expect(mockBlockDataForm).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        title: 'Custom accordion',
+        schema: expect.objectContaining({ title: 'Custom accordion' }),
+      }),
+    );
   });
 
   it('adds the disable-inner-buttons modifier when configured', () => {
