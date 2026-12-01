@@ -18,11 +18,13 @@ Panel IDs are part of the page URL: `?activeAccordion=<id>,<id>` opens those pan
 - `headline`: optional heading shown above the accordion.
 - `title`: a name for the block that only editors see. It is not shown to readers.
 - `title_size`: the heading level of the panel titles, one of `h2`, `h3`, `h4`, `h5` or `h6`.
-- `collapsed`: when `true`, all panels start closed. When `false` or missing, the first panel starts open.
-- `non_exclusive`: when `true`, several panels can be open at once. When `false` or missing, opening a panel closes the others.
-- `right_arrows`: when `true`, the open and close icons are on the right of the titles. When `false` or missing, they are on the left.
+- `collapsed`: when `true`, all panels start closed. When `false`, the first panel starts open.
+- `non_exclusive`: when `true`, several panels can be open at once. When `false`, opening a panel closes the others.
+- `right_arrows`: when `true`, the open and close icons are on the right of the titles. When `false`, they are on the left.
 - `filtering`: when `true`, a text field above the panels filters them by title.
-- `styles.theme`: one of the theme colors configured for the site in `config.settings.themeColors`.
+- `styles.theme`: one of the theme colors configured for the site in `config.settings.themeColors`. When missing, the accordion uses the default theme of the block configuration, if the site sets one.
+
+A field that is missing takes the `default` of the returned schema. A site can change these defaults, so read them from the schema instead of assuming them.
 
 The fields `allowedBlocks`, `placeholder`, `instructions`, `required`, `fixed`, `fixedLayout`, `disableNewBlocks`, `disableInnerButtons`, `readOnly`, `readOnlyTitles` and `readOnlySettings` lock or guide the block when it is part of a content type's layout. Leave them out of regular page content.
 

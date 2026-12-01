@@ -51,7 +51,7 @@
     "overrides": {
       "@pmmmwh/react-refresh-webpack-plugin": "^0.5.15",
       "react-refresh": "^0.14.2",
-      "webpack": "catalog:"
+      "webpack": "5.105.4"
     },
     "ignoredBuiltDependencies": [
       "@parcel/watcher"

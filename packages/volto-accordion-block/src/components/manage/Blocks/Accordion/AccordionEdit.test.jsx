@@ -239,4 +239,19 @@ describe('AccordionEdit', () => {
     accordionTitle = container.querySelector('.accordion-title');
     expect(accordionTitle).toHaveClass('align-arrow-right');
   });
+
+  it('uses the default theme when styles has no theme', () => {
+    const { container } = render(
+      <Provider store={store}>
+        <AccordionEdit
+          uid={uid}
+          panel={panel}
+          data={{ ...data1, styles: {} }}
+          index={index}
+        />
+      </Provider>,
+    );
+
+    expect(container.querySelector('.accordion')).toHaveClass('defaultTheme');
+  });
 });

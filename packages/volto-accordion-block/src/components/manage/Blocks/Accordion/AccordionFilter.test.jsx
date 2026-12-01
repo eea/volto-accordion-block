@@ -116,6 +116,43 @@ describe('AccordionFilter', () => {
     expect(container.querySelector('.align-arrow-left')).toBeInTheDocument();
   });
 
+  it('uses the default theme when styles has no theme', () => {
+    const { container } = render(
+      <Provider store={store}>
+        <AccordionFilter
+          config={accordionConfig}
+          data={{ right_arrows: true, styles: {} }}
+          filterValue=""
+          handleFilteredValueChange={handleFilteredValueChange}
+        />
+      </Provider>,
+    );
+
+    const accordion = container.querySelector('.accordion');
+    expect(accordion).toHaveClass('styled', 'defaultTheme');
+    expect(accordion.className).not.toContain('undefined');
+  });
+
+  it('adds no theme class when there is no theme at all', () => {
+    const { container } = render(
+      <Provider store={store}>
+        <AccordionFilter
+          config={{ ...accordionConfig, defaults: {} }}
+          data={{ right_arrows: true, styles: {} }}
+          filterValue=""
+          handleFilteredValueChange={handleFilteredValueChange}
+        />
+      </Provider>,
+    );
+
+    const accordion = container.querySelector('.accordion');
+    expect([...accordion.classList].sort()).toEqual([
+      'accordion',
+      'styled',
+      'ui',
+    ]);
+  });
+
   it('renders with filtered icon', () => {
     filterValue = 'value';
     const { container } = render(

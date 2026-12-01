@@ -112,11 +112,11 @@ export const AccordionSchema = (intl) => {
       {
         id: 'default',
         title: intl.formatMessage(messages.Default),
-        fields: ['panel_title'],
+        fields: ['title'],
       },
     ],
     properties: {
-      panel_title: {
+      title: {
         title: intl.formatMessage(messages.AccordionTitle),
       },
     },

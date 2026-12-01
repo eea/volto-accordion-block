@@ -147,11 +147,7 @@ const View = (props) => {
               key={id}
               id={id}
               exclusive={!data.exclusive}
-              className={
-                data.styles
-                  ? data.styles.theme
-                  : accordionConfig?.defaults?.theme
-              }
+              className={data.styles?.theme || accordionConfig?.defaults?.theme}
               {...accordionConfig.options}
             >
               <React.Fragment>

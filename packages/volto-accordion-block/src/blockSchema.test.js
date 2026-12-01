@@ -3,6 +3,7 @@ import path from 'path';
 import { createIntl, createIntlCache } from 'react-intl';
 import config from '@plone/volto/registry';
 import { applySchemaEnhancer } from '@plone/volto/helpers/Extensions/withBlockSchemaEnhancer';
+import { applyBlockDefaults } from '@plone/volto/helpers/Blocks/Blocks';
 import AccordionLayoutSchema from './components/manage/Blocks/Accordion/LayoutSchema';
 import applyConfig from './index';
 
@@ -65,6 +66,48 @@ describe('accordion blockSchema', () => {
     expect(properties.non_exclusive.default).toBe(true);
     expect(properties.filtering.default).toBe(false);
   });
+
+  it('fills the defaults of an accordion without styles or boolean keys', () => {
+    const data = { '@type': 'accordion', title_size: 'h3' };
+    const result = applyBlockDefaults(
+      { data, intl },
+      { accordion: blockConfig },
+    );
+
+    expect(result).toMatchObject({
+      title_size: 'h3',
+      right_arrows: true,
+      collapsed: true,
+      non_exclusive: true,
+      filtering: false,
+    });
+    // The styling enhancer makes Volto add an empty `styles`, so the views
+    // must not take its presence as a chosen theme.
+    expect(result.styles).toEqual({});
+  });
+
+  it('keeps the values stored in the block', () => {
+    const data = {
+      '@type': 'accordion',
+      right_arrows: false,
+      collapsed: false,
+      non_exclusive: false,
+      styles: { theme: 'primary' },
+    };
+    const result = applyBlockDefaults(
+      { data, intl },
+      { accordion: blockConfig },
+    );
+
+    expect(result).toMatchObject(data);
+  });
+
+  it('describes the panel title under the key the panels store it in', () => {
+    const panelSchema = resolveSchema(blockConfig).properties.data.schema;
+
+    expect(Object.keys(panelSchema.properties)).toEqual(['title']);
+    expect(panelSchema.fieldsets[0].fields).toEqual(['title']);
+  });
 });
 
 describe('accordion docs.block.md', () => {
@@ -95,6 +138,19 @@ describe('accordion docs.block.md', () => {
     }
   });
 
+  it('leaves the behaviour of a missing field to the schema default', () => {
+    const { properties } = resolveSchema(blockConfig);
+    const withDefault = Object.keys(properties).filter(
+      (name) => properties[name].default !== undefined,
+    );
+
+    expect(withDefault.length).toBeGreaterThan(0);
+    for (const name of withDefault) {
+      const [line] = markdown.match(new RegExp(`^- \`${name}\`: .*$`, 'm'));
+      expect(line).not.toMatch(/missing/);
+    }
+  });
+
   it('documents only fields of the block schema', () => {
     const { properties } = resolveSchema(blockConfig);
     const fields = [...markdown.matchAll(/^- `([\w]+)[\w.<>]*`/gm)].map(
@@ -122,6 +178,9 @@ describe('accordion docs.block.md', () => {
   });
 
   it('has JSON examples that are valid accordion data', () => {
+    const panelFields = Object.keys(
+      resolveSchema(blockConfig).properties.data.schema.properties,
+    );
     const examples = [...markdown.matchAll(/```json\n([\s\S]*?)\n```/g)];
     expect(examples.length).toBeGreaterThan(0);
 
@@ -138,6 +197,7 @@ describe('accordion docs.block.md', () => {
       for (const panel of Object.values(blocks)) {
         expect(panel['@type']).toBe('accordionPanel');
         expect(typeof panel.title).toBe('string');
+        expect(Object.keys(panel)).toEqual(expect.arrayContaining(panelFields));
         expect(Object.keys(panel.blocks).sort()).toEqual(
           [...panel.blocks_layout.items].sort(),
         );

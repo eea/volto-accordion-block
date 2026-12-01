@@ -24,8 +24,8 @@ const AccordionFilter = ({
   return (
     <Accordion
       className={`styled ${
-        data.styles ? data.styles.theme : config?.defaults?.theme
-      }`}
+        data.styles?.theme || config?.defaults?.theme || ''
+      }`.trim()}
     >
       <Accordion.Title
         className={
