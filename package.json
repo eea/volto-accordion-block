@@ -1,7 +1,7 @@
 {
   "name": "@eeacms/volto-accordion-block-dev",
   "private": true,
-  "version": "14.0.0",
+  "version": "14.1.0",
   "description": "volto-accordion-block: Volto accordion block",
   "author": "European Environment Agency: IDM2 A-Team",
   "homepage": "https://github.com/eea/volto-accordion-block",
