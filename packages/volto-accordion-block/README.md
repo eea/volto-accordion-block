@@ -83,6 +83,8 @@ The block data keeps its shape, but the rendered markup and the applied defaults
 - **The panel title is a `button` inside the heading.** Until `14.0.0` the heading itself carried `role="button"` and `tabindex`, which `aria-allowed-role` rejects on `h1`-`h6` and which hides the heading from screen readers. From `14.1.0` the title renders as `h2`-`h6` (or a `div` when `title_size` is not set) wrapping `button.accordion-title`, with `aria-expanded` and `aria-controls` pointing to the panel. Custom CSS that targets `.title[role="button"]` or assumes the heading is the clickable element has to move to `button.accordion-title`.
 - **The block defaults apply when the block renders.** `right_arrows`, `collapsed` and `non_exclusive` default to `true`. Accordions edited in the sidebar already store them, because the form writes the defaults when it opens. Accordions created through the REST API, or migrated without those keys, now render with the icons on the right, all panels collapsed, and several panels open at once. Set the fields explicitly on those blocks to keep a different behaviour.
 
+> Projects on the EEA theme need `@eeacms/volto-eea-design-system` `1.70.1` or newer, which styles the title inside the heading wrapper. On `1.70.0` the theme targets the heading itself, so the panel borders, the active background and the arrow colours are lost.
+
 ### Upgrading to 14.x
 
 > This version requires `Volto 18` or `Volto 19`. Volto 17 is no longer supported.
