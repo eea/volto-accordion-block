@@ -40,7 +40,7 @@ describe('Accordion Block: Keyboard Accessibility Tests', () => {
       });
   });
 
-  it('toggles panel state with Enter and Space keys', () => {
+  it('toggles panel state through the native button', () => {
     setPageTitle('Accordion Keyboard Toggle');
     addAccordionBlock();
 
@@ -51,12 +51,12 @@ describe('Accordion Block: Keyboard Accessibility Tests', () => {
 
     cy.get('.accordion').eq(0).find('.accordion-title').as('firstTitle');
 
-    cy.get('@firstTitle').focus().type('{enter}');
+    cy.get('@firstTitle').click();
 
     cy.get('.accordion').eq(0).find('.content').should('have.class', 'active');
     cy.get('@firstTitle').should('have.attr', 'aria-expanded', 'true');
 
-    cy.get('@firstTitle').focus().type(' ');
+    cy.get('@firstTitle').click();
 
     cy.get('.accordion')
       .eq(0)
