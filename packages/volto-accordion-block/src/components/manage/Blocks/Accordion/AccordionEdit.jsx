@@ -56,9 +56,7 @@ const AccordionEdit = (props) => {
 
   return (
     <Accordion
-      className={
-        data.styles ? data.styles.theme : accordionConfig?.defaults?.theme
-      }
+      className={data.styles?.theme || accordionConfig?.defaults?.theme}
       {...accordionConfig.options}
     >
       <React.Fragment>

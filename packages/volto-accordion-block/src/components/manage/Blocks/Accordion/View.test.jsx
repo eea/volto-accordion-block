@@ -212,6 +212,28 @@ describe('View Component', () => {
     expect(screen.getByText('?activeAccordion=')).toBeInTheDocument();
   });
 
+  it('uses the default theme when styles has no theme', () => {
+    utils.accordionBlockHasValue.mockReturnValue(true);
+    const accordionConfig = config.blocks.blocksConfig.accordion;
+    const previousDefaults = accordionConfig.defaults;
+    accordionConfig.defaults = { theme: 'secondary' };
+    try {
+      // Volto adds an empty `styles` when it applies the schema defaults.
+      const { container } = render(
+        <Provider store={store}>
+          <MemoryRouter>
+            <View data={{ ...mockData1, styles: {} }} />
+          </MemoryRouter>
+        </Provider>,
+      );
+
+      expect(container.querySelector('.accordion.secondary')).not.toBeNull();
+      expect(container.innerHTML).not.toContain('undefined');
+    } finally {
+      accordionConfig.defaults = previousDefaults;
+    }
+  });
+
   it('renders the accordion panels in diff view mode', () => {
     render(
       <Provider store={store}>
