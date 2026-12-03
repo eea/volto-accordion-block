@@ -9,6 +9,7 @@
 ## Features
 
 - [Accordion Component Storybook](https://eea.github.io/eea-storybook/?path=/story/components-accordion--default).
+- Block documentation and schema for the `@blocks-schema` endpoint of the Volto server, for agents and reference docs. The endpoint requires `Volto 19.6` or later; older versions ignore the block's `docs.block.md` file.
 
 ![Volto Block Accordion](https://raw.githubusercontent.com/eea/volto-accordion-block/master/docs/volto-accordion-block.gif "Volto Block Accordion")
 
@@ -72,6 +73,15 @@
 1. Happy editing!
 
 ## Upgrade
+
+### Upgrading to 14.1
+
+> Upgrading from `14.0.0` needs no content migration. Two things render differently.
+
+The block data keeps its shape, but the rendered markup and the applied defaults changed:
+
+- **The panel title is a `button` inside the heading.** Until `14.0.0` the heading itself carried `role="button"` and `tabindex`, which `aria-allowed-role` rejects on `h1`-`h6` and which hides the heading from screen readers. From `14.1.0` the title renders as `h2`-`h6` (or a `div` when `title_size` is not set) wrapping `button.accordion-title`, with `aria-expanded` and `aria-controls` pointing to the panel. Custom CSS that targets `.title[role="button"]` or assumes the heading is the clickable element has to move to `button.accordion-title`.
+- **The block defaults apply when the block renders.** `right_arrows`, `collapsed` and `non_exclusive` default to `true`. Accordions edited in the sidebar already store them, because the form writes the defaults when it opens. Accordions created through the REST API, or migrated without those keys, now render with the icons on the right, all panels collapsed, and several panels open at once. Set the fields explicitly on those blocks to keep a different behaviour.
 
 ### Upgrading to 14.x
 

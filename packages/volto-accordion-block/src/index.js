@@ -2,6 +2,7 @@ import accordionSVG from '@plone/volto/icons/list-arrows.svg';
 import {
   AccordionBlockEdit,
   AccordionBlockView,
+  AccordionBlockSchema,
   AccordionLayoutSchema,
   AccordionStylingSchema,
 } from './components';
@@ -82,6 +83,9 @@ const applyConfig = (config) => {
     blockHasOwnFocusManagement: true,
     sidebarTab: 1,
     schema: extendedSchema(config),
+    // Schema of the block data, published by the @blocks-schema endpoint
+    // (Volto 19.6+) and used by Volto to apply the block defaults.
+    blockSchema: AccordionBlockSchema,
     schemaEnhancer: AccordionStylingSchema,
     // See https://react.semantic-ui.com/modules/accordion/
     options: {

@@ -1,6 +1,6 @@
 {
   "name": "@eeacms/volto-accordion-block",
-  "version": "14.0.0",
+  "version": "14.1.0",
   "description": "volto-accordion-block: Volto accordion block",
   "main": "src/index.js",
   "author": "European Environment Agency: IDM2 A-Team",
@@ -26,8 +26,6 @@
     "babel-plugin-transform-class-properties": "^6.24.1",
     "cypress": "13.1.0",
     "dotenv": "^16.3.2",
-    "husky": "^8.0.3",
-    "lint-staged": "^14.0.1",
     "md5": "^2.3.0",
     "@plone/registry": "workspace:*",
     "@plone/types": "workspace:*",
@@ -44,27 +42,6 @@
     "typescript": "^5.7.3",
     "vite": "6.4.3",
     "vitest": "3.2.7"
-  },
-  "lint-staged": {
-    "src/**/*.{js,jsx,ts,tsx,json}": [
-      "make lint-fix",
-      "make prettier-fix"
-    ],
-    "src/**/*.{jsx}": [
-      "make i18n"
-    ],
-    "theme/**/*.{css,less}": [
-      "make stylelint-fix"
-    ],
-    "src/**/*.{css,less}": [
-      "make stylelint-fix"
-    ],
-    "theme/**/*.overrides": [
-      "make stylelint-fix"
-    ],
-    "src/**/*.overrides": [
-      "make stylelint-fix"
-    ]
   },
   "scripts": {
     "release": "release-it",

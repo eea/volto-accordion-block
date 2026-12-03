@@ -51,6 +51,11 @@ CURRENT_DIR:=$(shell dirname $(realpath $(lastword $(MAKEFILE_LIST))))
 RAZZLE_INTERNAL_API_PATH?=http://localhost:8080/Plone
 export RAZZLE_INTERNAL_API_PATH
 
+# eeacms/plone-backend publishes per-architecture tags (no multi-arch manifest),
+# so pick the native one to avoid "exec format error" on Apple Silicon.
+PLONE_BACKEND_TAG?=$(if $(filter arm64 aarch64,$(shell uname -m)),latest-arm64,latest)
+export PLONE_BACKEND_TAG
+
 
 # Top-level targets
 .PHONY: all

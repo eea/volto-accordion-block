@@ -1,6 +1,6 @@
 services:
   backend:
-    image: eeacms/plone-backend
+    image: eeacms/plone-backend:${PLONE_BACKEND_TAG:-latest}
     ports:
       - "8080:8080"
     environment:
