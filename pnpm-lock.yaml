@@ -121,6 +121,12 @@ importers:
       babel-plugin-istanbul:
         specifier: ^6.1.1
         version: 6.1.1
+      husky:
+        specifier: ^8.0.3
+        version: 8.0.3
+      lint-staged:
+        specifier: ^14.0.1
+        version: 14.0.1(enquirer@2.4.1)
       mrs-developer:
         specifier: ^2.2.0
         version: 2.3.2
@@ -1409,15 +1415,9 @@ importers:
       dotenv:
         specifier: ^16.3.2
         version: 16.6.1
-      husky:
-        specifier: ^8.0.3
-        version: 8.0.3
       jsdom:
         specifier: 23.0.0
         version: 23.0.0
-      lint-staged:
-        specifier: ^14.0.1
-        version: 14.0.1(enquirer@2.4.1)
       md5:
         specifier: ^2.3.0
         version: 2.3.0
@@ -14313,7 +14313,7 @@ snapshots:
       endent: 2.1.0
       find-cache-dir: 3.3.2
       flat-cache: 3.2.0
-      micromatch: 4.0.5
+      micromatch: 4.0.8
       react-docgen-typescript: 2.4.0(typescript@5.9.3)
       tslib: 2.8.1
       typescript: 5.9.3

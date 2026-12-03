@@ -41,11 +41,34 @@
   },
   "devDependencies": {
     "babel-plugin-istanbul": "^6.1.1",
+    "husky": "^8.0.3",
+    "lint-staged": "^14.0.1",
     "mrs-developer": "^2.2.0",
     "react-intl": "3.12.1",
     "semantic-ui-react": "2.1.5",
     "react-animate-height": "2.0.17",
     "react-router-dom": "5.2.0"
+  },
+  "lint-staged": {
+    "packages/**/src/**/*.{js,jsx,ts,tsx,json}": [
+      "make lint-fix",
+      "make prettier-fix"
+    ],
+    "packages/**/src/**/*.jsx": [
+      "make i18n"
+    ],
+    "packages/**/theme/**/*.{css,less}": [
+      "make stylelint-fix"
+    ],
+    "packages/**/src/**/*.{css,less}": [
+      "make stylelint-fix"
+    ],
+    "packages/**/theme/**/*.overrides": [
+      "make stylelint-fix"
+    ],
+    "packages/**/src/**/*.overrides": [
+      "make stylelint-fix"
+    ]
   },
   "pnpm": {
     "overrides": {
